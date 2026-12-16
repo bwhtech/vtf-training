@@ -25,6 +25,7 @@ function renderTodoList() {
   for (let i = 0; i < todos.length; i++) {
     listHTML += `
 			<li>${todos[i]}
+			    <button onclick="editTodo(${i})">✏️</button>
 				<button onclick="deleteTodo(${i})">🗑️</button>
 			</li>
 		`;
@@ -39,4 +40,12 @@ function deleteTodo(index) {
 
   // re-render the list
   renderTodoList();
+}
+function editTodo(index) {
+  const newDescription = prompt("Edit your todo:", todos[index]);
+
+  if (newDescription !== null && newDescription.trim() !== "") {
+    todos[index] = newDescription;
+    renderTodoList();
+  }
 }
